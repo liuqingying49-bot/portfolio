@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘清莹 — 个人研究作品集</title>
+<style>
+  :root {
+    --deep-blue: #1a3a5c;
+    --bright-blue: #2563eb;
+    --light-blue-bg: #eff6ff;
+    --white: #ffffff;
+    --light-gray: #f8fafc;
+    --text-dark: #1e293b;
+    --text-secondary: #64748b;
+    --gold: #d4a853;
+    --green: #16a34a;
+    --border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--light-gray);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  /* ---- 导航栏 ---- */
+  nav {
+    background: var(--deep-blue);
+    padding: 16px 40px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(26,58,92,0.15);
+  }
+  nav .logo {
+    font-size: 18px; font-weight: 700; color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  nav .logo span { color: var(--gold); }
+  nav a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    margin-left: 28px; font-size: 14px; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  /* ---- 通用 ---- */
+  .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  section { padding: 60px 0; }
+
+  .section-title {
+    font-size: 13px; font-weight: 700; color: var(--bright-blue);
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .section-subtitle {
+    font-size: 24px; font-weight: 700; color: var(--text-dark); margin-bottom: 32px;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--deep-blue) 0%, #0f2640 100%);
+    padding: 80px 0 60px; color: var(--white); text-align: center;
+  }
+  .hero h1 { font-size: 40px; font-weight: 700; margin-bottom: 8px; }
+  .hero .tagline { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 24px; }
+  .hero .quick-stats {
+    display: flex; justify-content: center; gap: 48px; margin-top: 32px;
+  }
+  .hero .stat .num {
+    font-size: 28px; font-weight: 700; color: var(--gold);
+  }
+  .hero .stat .label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  /* ---- 卡片 ---- */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  /* ---- 时间线 ---- */
+  .timeline-item { position: relative; padding-left: 28px; margin-bottom: 32px; }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: 0; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--bright-blue);
+  }
+  .timeline-item::after {
+    content: '';
+    position: absolute; left: 4px; top: 20px;
+    width: 2px; height: calc(100% + 12px);
+    background: var(--border);
+  }
+  .timeline-item:last-child::after { display: none; }
+  .timeline-item .time {
+    font-size: 12px; color: var(--text-secondary); font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .timeline-item .title {
+    font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px;
+  }
+  .timeline-item .org {
+    font-size: 14px; color: var(--bright-blue); font-weight: 500; margin-bottom: 10px;
+  }
+  .timeline-item ul {
+    list-style: none; padding: 0;
+  }
+  .timeline-item ul li {
+    font-size: 14px; color: var(--text-secondary);
+    padding: 3px 0; padding-left: 16px; position: relative;
+  }
+  .timeline-item ul li::before {
+    content: '—'; position: absolute; left: 0; color: var(--border);
+  }
+
+  /* ---- 标签 ---- */
+  .tag {
+    display: inline-block;
+    background: var(--light-blue-bg);
+    color: var(--bright-blue);
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px;
+    margin: 0 6px 8px 0;
+  }
+  .tag.gold {
+    background: #fef9e7; color: #b8860b;
+  }
+
+  /* ---- 技能条 ---- */
+  .skill-group { margin-bottom: 24px; }
+  .skill-group .label {
+    font-size: 12px; font-weight: 700; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .skill-bar {
+    background: var(--border); border-radius: 6px; height: 8px;
+    margin-bottom: 14px; overflow: hidden;
+  }
+  .skill-bar .fill {
+    height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, var(--bright-blue), var(--deep-blue));
+    transition: width 0.6s ease;
+  }
+
+  /* ---- 交互：可展开详情 ---- */
+  .expandable .summary {
+    cursor: pointer; user-select: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .expandable .summary::after {
+    content: '▸'; font-size: 14px; color: var(--text-secondary);
+    transition: transform 0.25s;
+  }
+  .expandable.open .summary::after { transform: rotate(90deg); }
+  .expandable .detail {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .expandable.open .detail {
+    max-height: 600px; padding-top: 16px;
+  }
+
+  /* ---- 页脚 ---- */
+  footer {
+    background: var(--deep-blue); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 32px; font-size: 13px;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ---- 暗色模式标签切换（纯展示 vibe coding 能力） ---- */
+  .theme-toggle {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--deep-blue); color: var(--white); border: none;
+    font-size: 20px; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+  .theme-toggle:hover { transform: scale(1.1); }
+
+  /* 响应式 */
+  @media (max-width: 640px) {
+    nav { padding: 12px 16px; }
+    nav a { margin-left: 12px; font-size: 13px; }
+    .hero { padding: 48px 16px; }
+    .hero h1 { font-size: 28px; }
+    .hero .quick-stats { gap: 20px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="logo">LQY<span>.</span></div>
+  <div>
+    <a href="#about">关于</a>
+    <a href="#experience">经历</a>
+    <a href="#projects">项目</a>
+    <a href="#skills">技能</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <h1>刘清莹</h1>
+    <p class="tagline">香港中文大学（深圳） · 金融学 2027届</p>
+    <div class="quick-stats">
+      <div class="stat"><div class="num">3.36</div><div class="label">GPA / 4.0</div></div>
+      <div class="stat"><div class="num">326</div><div class="label">GRE</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">买方+卖方实习</div></div>
+      <div class="stat"><div class="num">7.0</div><div class="label">雅思</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于 ===== -->
+<section id="about">
+  <div class="container">
+    <div class="section-title">About</div>
+    <div class="section-subtitle">关于我</div>
+    <div class="card">
+      <p style="font-size:15px; color: var(--text-secondary); line-height:1.8;">
+        港中深金融系大三学生，擅长从宏观、产业和竞争格局三个维度拆解行业逻辑。
+        在凯丰投资覆盖锂全产业链，搭建了从锂矿到电池终端的供需分析模型；
+        在广发证券策略组独立完成 AH 溢价率走势研究及大势研判报告。
+        习惯用 Python 和 SQL 处理数据、用 AI 工具提升分析效率。
+        对新能源和消费品赛道有持续的研究兴趣。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 实习经历 ===== -->
+<section id="experience" style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">Experience</div>
+    <div class="section-subtitle">实习经历</div>
+
+    <!-- 凯丰 -->
+    <div class="card expandable">
+      <div class="summary">
+        <div>
+          <div class="time">2025.12 — 2026.04</div>
+          <div class="title">大宗商品研究实习生 · 新能源组</div>
+          <div class="org">深圳凯丰投资（私募基金管理规模超百亿）</div>
+        </div>
+      </div>
+      <div class="detail">
+        <ul>
+          <li>深度覆盖电力电网储能、光伏组件装机、新能源汽车及锂电池三大新能源核心赛道与锂全产业链</li>
+          <li>基于 SMM、iFind 搭建锂全产业链价格跟踪体系，完成锂矿、碳酸锂、电解液等多品种数据采集与清洗</li>
+          <li>构建锂盐价差跟踪框架，精准识别品种替代逻辑与供需格局变化</li>
+          <li>独立完成储能政策解读、原油价格对新能源行业影响等深度专题 PPT 报告</li>
+          <li>自下而上构建锂盐供需分析模型，完成海外主产国发运与进口数据拟合</li>
+        </ul>
+        <div style="margin-top:12px;">
+          <span class="tag">锂产业链</span><span class="tag">供需模型</span><span class="tag">价格跟踪</span><span class="tag">政策分析</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 广发 -->
+    <div class="card expandable">
+      <div class="summary">
+        <div>
+          <div class="time">2025.06 — 2025.09</div>
+          <div class="title">策略研究实习生 · 策略组</div>
+          <div class="org">广发证券研究所（新财富策略团队）</div>
+        </div>
+      </div>
+      <div class="detail">
+        <ul>
+          <li>熟练运用 Wind 数据库搭建 A 股、港股核心市场指标跟踪框架，完成恒生科技指数月度复盘</li>
+          <li>梳理银行股在牛市不同阶段的市场表现、估值修复路径及驱动因素</li>
+          <li>深入分析 AH 溢价率走势、互联网港股的配置价值</li>
+          <li>独立完成大势研判报告和 ETF 产品投资逻辑报告，制作多篇 PPT 和公众号推文</li>
+        </ul>
+        <div style="margin-top:12px;">
+          <span class="tag">A股策略</span><span class="tag">Wind</span><span class="tag">AH溢价率</span><span class="tag">市场复盘</span><span class="tag">ETF研究</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 项目经历 ===== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-title">Projects</div>
+    <div class="section-subtitle">项目与竞赛</div>
+
+    <div class="card expandable">
+      <div class="summary">
+        <div>
+          <div class="time">2024.12 — 2025.03</div>
+          <div class="title">欧莱雅 Brainstorm 商赛 · 队长</div>
+          <div class="org">2025 L'Oréal Brandstorm</div>
+        </div>
+      </div>
+      <div class="detail">
+        <ul>
+          <li>带领团队完成男士护肤赛道的市场数据收集与竞争分析</li>
+          <li>挖掘消费者需求，输出差异化产品定位与全案营销方案</li>
+          <li>统筹线上线下整合营销战略，协调团队分工确保项目闭环</li>
+        </ul>
+        <div style="margin-top:12px;">
+          <span class="tag">消费品洞察</span><span class="tag">竞品分析</span><span class="tag">营销策略</span><span class="tag gold">队长</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card expandable">
+      <div class="summary">
+        <div>
+          <div class="time">2026.06</div>
+          <div class="title">个人研究作品集网站</div>
+          <div class="org">独立项目 · AI 辅助开发</div>
+        </div>
+      </div>
+      <div class="detail">
+        <ul>
+          <li>使用 AI 辅助（Claude / Vibe Coding）从零搭建个人作品集页面</li>
+          <li>涵盖研究经历、项目展示、技能图谱等模块的交互式展示</li>
+          <li>探索 AI 工具在效率提升和创意产出中的应用边界</li>
+        </ul>
+        <div style="margin-top:12px;">
+          <span class="tag">Vibe Coding</span><span class="tag">AI 应用</span><span class="tag">前端开发</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 技能 ===== -->
+<section id="skills" style="background: var(--white);">
+  <div class="container">
+    <div class="section-title">Skills</div>
+    <div class="section-subtitle">专业技能</div>
+
+    <div class="card">
+      <div class="skill-group">
+        <div class="label">数据分析</div>
+        <div style="font-size:14px; color: var(--text-secondary); margin-bottom:16px;">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Stata</span>
+          <span class="tag">Wind</span>
+          <span class="tag">SMM</span>
+          <span class="tag">iFind</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="label">办公与输出</div>
+        <div style="font-size:14px; color: var(--text-secondary); margin-bottom:16px;">
+          <span class="tag">Excel</span>
+          <span class="tag">PowerPoint</span>
+          <span class="tag">Word</span>
+          <span class="tag">数据可视化</span>
+          <span class="tag">报告撰写</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="label">语言能力</div>
+        <div style="font-size:14px; color: var(--text-secondary); margin-bottom:16px;">
+          <span class="tag gold">GRE 326</span>
+          <span class="tag gold">雅思 7.0</span>
+          <span class="tag">全英授课</span>
+          <span class="tag">专业英语沟通</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="label">AI & 新兴工具</div>
+        <div style="font-size:14px; color: var(--text-secondary);">
+          <span class="tag">Claude / LLM 应用</span>
+          <span class="tag">Vibe Coding</span>
+          <span class="tag">AI 辅助数据处理</span>
+          <span class="tag">自动化脚本</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<footer>
+  <p>刘清莹 · 香港中文大学（深圳） · <a href="mailto:xlqy717@163.com">xlqy717@163.com</a></p>
+  <p style="margin-top:8px; font-size:12px;">Built with Claude · Vibe Coding Project</p>
+</footer>
+
+<!-- ===== 展开交互脚本 ===== -->
+<script>
+  document.querySelectorAll('.expandable .summary').forEach(summary => {
+    summary.addEventListener('click', () => {
+      summary.parentElement.classList.toggle('open');
+    });
+  });
+
+  // 暗色模式切换（纯展示用）
+  const toggle = document.createElement('button');
+  toggle.className = 'theme-toggle';
+  toggle.textContent = '🌙';
+  toggle.title = '切换暗色模式（功能演示）';
+  let dark = false;
+  toggle.addEventListener('click', () => {
+    dark = !dark;
+    document.body.style.filter = dark ? 'invert(0.92) hue-rotate(180deg)' : 'none';
+    toggle.textContent = dark ? '☀️' : '🌙';
+  });
+  document.body.appendChild(toggle);
+
+  // 滚动动画
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // 页面加载后触发首屏动画
+  setTimeout(() => {
+    document.querySelectorAll('.card, .timeline-item').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    });
+  }, 200);
+</script>
+
+</body>
+</html>
